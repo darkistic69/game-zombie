@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jungle Reaper — FPS</title>
+  <meta name="description" content="Browser first-person zombie shooter built with three.js.">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="panel">
+        <div class="label">HEALTH</div>
+        <div class="bar"><div id="healthFill" class="fill health"></div></div>
+        <div id="healthText" class="value">100</div>
+      </div>
+      <div class="panel center">
+        <div class="label">OBJECTIVE</div>
+        <div class="value small">Clear the jungle. Survive the horde.</div>
+        <div id="waveText" class="sub">Wave 1 / 5</div>
+      </div>
+      <div class="panel right">
+        <div class="label">SCORE</div>
+        <div id="scoreText" class="value">0</div>
+        <div id="killsText" class="sub">Kills 0</div>
+      </div>
+    </div>
+
+    <div id="crosshair">
+      <div class="dot"></div>
+      <div class="line top"></div>
+      <div class="line bottom"></div>
+      <div class="line left"></div>
+      <div class="line right"></div>
+    </div>
+    <div id="hitmarker" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div id="damageVignette" aria-hidden="true"></div>
+    <div id="scopeOverlay" class="hidden" aria-hidden="true">
+      <div class="scope-ring"></div>
+      <div class="scope-cross-h"></div>
+      <div class="scope-cross-v"></div>
+      <div class="scope-mil"></div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="panel">
+        <div class="label">WEAPON</div>
+        <div id="weaponText" class="value">REAPER SR-12</div>
+        <div class="sub">Sniper Rifle · .338 LM</div>
+      </div>
+      <div class="panel center ammo-panel">
+        <div class="label">AMMO</div>
+        <div id="ammoText" class="value ammo">5 / 25</div>
+        <div id="reloadText" class="sub">R reload · RMB scope · LMB fire</div>
+      </div>
+      <div class="panel right">
+        <div class="label">ZOMBIES</div>
+        <div id="zombieText" class="value">0</div>
+        <div class="sub">Alive in sector</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="menu" class="overlay">
+    <div class="menu-card">
+      <p class="eyebrow">BROWSER FPS / THREE.JS</p>
+      <h1>JUNGLE<br><span>REAPER</span></h1>
+      <p class="lead">First-person zombie sniper operation in an open jungle. Realistic lighting, recoil, ballistic impact, sniper towers, and wave-based undead pressure.</p>
+      <div class="controls">
+        <div><kbd>WASD</kbd><span>Move</span></div>
+        <div><kbd>Mouse</kbd><span>Aim</span></div>
+        <div><kbd>LMB</kbd><span>Fire</span></div>
+        <div><kbd>RMB</kbd><span>Scope</span></div>
+        <div><kbd>R</kbd><span>Reload</span></div>
+        <div><kbd>Shift</kbd><span>Sprint</span></div>
+        <div><kbd>Space</kbd><span>Jump</span></div>
+      </div>
+      <button id="startBtn" class="start">ENTER JUNGLE</button>
+      <p class="note">Click to lock mouse. Press Esc to unlock. Best in Chrome/Edge with hardware acceleration.</p>
+    </div>
+  </div>
+
+  <div id="gameOver" class="overlay hidden">
+    <div class="menu-card">
+      <p class="eyebrow">OPERATION STATUS</p>
+      <h1 id="gameOverTitle">DOWNED</h1>
+      <p id="gameOverText" class="lead">The jungle took you.</p>
+      <button id="restartBtn" class="start">REDEPLOY</button>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
